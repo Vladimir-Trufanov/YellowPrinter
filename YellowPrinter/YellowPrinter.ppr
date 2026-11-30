@@ -204,11 +204,11 @@ YellowPrinter
 Main=
 Selected=src\spriteMain.h
 [src\main.cpp]
-TopLine=48
-Caret=14,57
+TopLine=58
+Caret=9,58
 [src\yp_NVS.h]
-TopLine=100
-Caret=1,100
+TopLine=156
+Caret=10,170
 [src\spriteMain.h]
-TopLine=134
-Caret=1,134
+TopLine=138
+Caret=7,174

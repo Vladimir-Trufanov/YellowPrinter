@@ -131,7 +131,7 @@ void taskMain (void *pvParameters)
   while (1) 
   {
     TickType_t start = xTaskGetTickCount();
-      /*
+      
       if (xSemaphoreTake(messMutex, (200 * portTICK_PERIOD_MS))) 
       { 
         // Выбираем сообщение единственный раз в интервале ожидания и приема сообщения
@@ -139,10 +139,7 @@ void taskMain (void *pvParameters)
         if (!(copyCalc==messCalc))
         {
           memcpy(CYD_message.line, CtrlMessage.line, smLINESIZE);
-          //Serial.println("***");
-          //Serial.println(CtrlMessage.line);
           Serial.println(CYD_message.line);
-          //Serial.println("***");
           ypsMain.View(CYD_message.line);
           copyCalc=messCalc;
        }
@@ -150,15 +147,15 @@ void taskMain (void *pvParameters)
       }
       else 
       {  
-        //Serial.print ("Task 2: Mutex не захвачен ");
-        //Serial.println (xTaskGetTickCount());
+        Serial.print ("Task 2: Mutex не захвачен ");
+        Serial.println (xTaskGetTickCount());
       }
-      */
       
       
       
       
       
+      /*
       if (xSemaphoreTake(messMutex, (200 * portTICK_PERIOD_MS))) 
       { 
         tft.setCursor(17,17); tft.print(ipStr); tft.print(": "); tft.print(messCalc); tft.print(Spase);
@@ -170,11 +167,14 @@ void taskMain (void *pvParameters)
         //Serial.print ("Task 2: Mutex не захвачен ");
         //Serial.println (xTaskGetTickCount());
       }  
-    
+      */
+      
     // Отмечаем завершение цикла задачи для сторожевого таймера
     flag[ftaskMain] = 1;
     TickType_t duration = xTaskGetTickCount() - start;
     //Serial.printf("Длительность taskMain(): %d ms\n", duration * portTICK_PERIOD_MS);
+    if (duration==0) {};
+
     // Если было введено число=fmessageReceived
     if (inumber == ftaskMain) MimicMCUhangEvent("taskMain");   
     vTaskDelay(1063);

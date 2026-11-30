@@ -134,7 +134,8 @@ void learnRestart()
     {
       case ESP_OK:
         //Serial.println("Сделано!");
-        sprintf(buffer,"Значение счётчика перезапусков = %" PRIu32 "\n", restart_counter);
+        //sprintf(buffer,"Значение счётчика перезапусков = %" PRIu32 "\n", restart_counter);
+        sprintf(buffer,"Значение %" PRIu32 "\n", restart_counter);
         Serial.print(buffer);
         break;
       case ESP_ERR_NVS_NOT_FOUND:

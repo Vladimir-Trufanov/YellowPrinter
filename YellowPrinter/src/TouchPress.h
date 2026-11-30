@@ -105,7 +105,7 @@ TSprite_Touch ypsTouch;
 
 void taskTouchscreen (void *pvParameters) 
 {
-  char mess[smLINESIZE];  // буфер входного сообщения
+  //char mess[smLINESIZE];  // буфер входного сообщения
   int x, y, z;            // координаты точки касания (x,y) и силу нажатия (z)
   uint16_t touchCalc=0;   // счетчик нажатий на сенсорную панель
 
@@ -232,6 +232,7 @@ void taskTouchscreen (void *pvParameters)
     flag[ftaskTouchscreen] = 1;
     TickType_t duration = xTaskGetTickCount() - start;
     //Serial.printf("Длительность taskTouchscreen(): %d ms\n", duration * portTICK_PERIOD_MS);
+      if (duration==0) {};
     // Если было введено число=fmessageReceived
     // if (inumber == ftaskMain) MimicMCUhangEvent("taskMain");   
     // Делаем задержку на чиску мусора 

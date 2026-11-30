@@ -4,7 +4,7 @@
  *        (железо и программа на CYD, которые принимают и показывают сообщения, 
  *                                                   поступающие через ESP_NOW)    
  * 
- * v3.0.1, 30.11.2026                                 Автор:      Труфанов В.Е.
+ * v3.0.2, 30.11.2026                                 Автор:      Труфанов В.Е.
  * Copyright © 2026 tve                               Дата создания: 13.07.2026
 **/
 
@@ -35,7 +35,7 @@ void setup()
 {
   Serial.begin(115200);
   delay(3000);
-  learnRestart();
+  // learnRestart();
   WiFi.mode(WIFI_STA);
     
   //pinMode (LED_BUILTIN, OUTPUT);
@@ -55,7 +55,7 @@ void setup()
   (
     taskMain,       // Function to implement the task
     "taskMain",     // Name of the task
-    4096,           // Stack size in words
+    8192,           // Stack size in words
     NULL,           // Task input parameter
     7,              // Priority of the task
     NULL,           // Task handle.
@@ -146,6 +146,7 @@ void loop()
   // Завершаем работу основного цикла
   TickType_t duration = xTaskGetTickCount() - start;
   //Serial.printf("Длительность loop(): %d ms\n", duration * portTICK_PERIOD_MS);
+  if (duration==0) {};
   // Отмечаем завершение цикла Loop для сторожевого таймера
   flag[fLoop] = 1;
   // Выполняем задержку на сборку мусора
