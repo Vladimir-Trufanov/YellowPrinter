@@ -1,0 +1,214 @@
+[Config]
+Compilator.SaveAll=0
+Compilator.Capture=0
+Compilator.CompileOnBackground=0
+Compilator.ProgSaveAll=0
+Compilator.ProgRunSelection=0
+Compilator.LogType=0
+Compilator.LogEncoding=0
+DefaultDir=C:\YellowPrinter\YellowPrinter
+DefaultCP=0
+LogtoEnd=1
+DontOpen=0
+AbsolutePath=0
+FileFormat=0
+ProjectFilesOnly=0
+HTServer=localhost
+Extensions=*.*
+[Project tree]
+YellowPrinter
+	+YellowPrinter
+		-.pio
+			-build
+				-nodemcu-32s
+					-FrameworkArduino
+						-libb64
+							.pio\build\nodemcu-32s\FrameworkArduino\libb64\cdecode.c.o
+							.pio\build\nodemcu-32s\FrameworkArduino\libb64\cencode.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\base64.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\cbuf.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\chip-debug-report.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\ColorFormat.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\Esp.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-adc.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-bt.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-cpu.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-dac.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-gpio.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-hosted.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-i2c.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-i2c-ng.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-i2c-slave.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-ldo.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-ledc.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-log-wrapper.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-matrix.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-misc.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-periman.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-psram.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-rgb-led.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-rmt.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-sigmadelta.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-spi.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-time.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-timer.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-tinyusb.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-touch.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-touch-ng.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-uart.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\firmware_msc_fat.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\FirmwareMSC.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\freertos_stats.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\FunctionalInterrupt.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\HardwareSerial.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\HashBuilder.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\HEXBuilder.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\HWCDC.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\idf_openthread_mpool_wrapper.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\IPAddress.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\MacAddress.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\main.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\MD5Builder.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\Print.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\stdlib_noniso.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\Stream.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\StreamString.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\StringUtils.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\Tone.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\USB.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\USBCDC.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\USBHost.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\USBMSC.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\wiring_pulse.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\wiring_shift.c.o
+						.pio\build\nodemcu-32s\FrameworkArduino\WMath.cpp.o
+						.pio\build\nodemcu-32s\FrameworkArduino\WString.cpp.o
+					-lib075
+						-ArduinoOTA
+							.pio\build\nodemcu-32s\lib075\ArduinoOTA\ArduinoOTA.cpp.o
+						.pio\build\nodemcu-32s\lib075\libArduinoOTA.a
+					-lib240
+						-Network
+							.pio\build\nodemcu-32s\lib240\Network\NetworkClient.cpp.o
+							.pio\build\nodemcu-32s\lib240\Network\NetworkEvents.cpp.o
+							.pio\build\nodemcu-32s\lib240\Network\NetworkInterface.cpp.o
+							.pio\build\nodemcu-32s\lib240\Network\NetworkManager.cpp.o
+							.pio\build\nodemcu-32s\lib240\Network\NetworkServer.cpp.o
+							.pio\build\nodemcu-32s\lib240\Network\NetworkUdp.cpp.o
+						.pio\build\nodemcu-32s\lib240\libNetwork.a
+					-lib2a3
+						-TFT_eSPI
+							.pio\build\nodemcu-32s\lib2a3\TFT_eSPI\TFT_eSPI.cpp.o
+						.pio\build\nodemcu-32s\lib2a3\libTFT_eSPI.a
+					-lib326
+						-WiFi
+							.pio\build\nodemcu-32s\lib326\WiFi\AP.cpp.o
+							.pio\build\nodemcu-32s\lib326\WiFi\STA.cpp.o
+							.pio\build\nodemcu-32s\lib326\WiFi\WiFi.cpp.o
+							.pio\build\nodemcu-32s\lib326\WiFi\WiFiAP.cpp.o
+							.pio\build\nodemcu-32s\lib326\WiFi\WiFiGeneric.cpp.o
+							.pio\build\nodemcu-32s\lib326\WiFi\WiFiMulti.cpp.o
+							.pio\build\nodemcu-32s\lib326\WiFi\WiFiScan.cpp.o
+							.pio\build\nodemcu-32s\lib326\WiFi\WiFiSTA.cpp.o
+						.pio\build\nodemcu-32s\lib326\libWiFi.a
+					-lib356
+						-Update
+							.pio\build\nodemcu-32s\lib356\Update\HttpsOTAUpdate.cpp.o
+							.pio\build\nodemcu-32s\lib356\Update\Updater.cpp.o
+							.pio\build\nodemcu-32s\lib356\Update\Updater_Signing.cpp.o
+							.pio\build\nodemcu-32s\lib356\Update\UpdaterSHA256.cpp.o
+							.pio\build\nodemcu-32s\lib356\Update\UpdaterSHA512.cpp.o
+						.pio\build\nodemcu-32s\lib356\libUpdate.a
+					-lib4d3
+						-SPIFFS
+							.pio\build\nodemcu-32s\lib4d3\SPIFFS\SPIFFS.cpp.o
+						.pio\build\nodemcu-32s\lib4d3\libSPIFFS.a
+					-lib5d5
+						-ESPmDNS
+							.pio\build\nodemcu-32s\lib5d5\ESPmDNS\ESPmDNS.cpp.o
+						.pio\build\nodemcu-32s\lib5d5\libESPmDNS.a
+					-lib7fe
+						-FS
+							.pio\build\nodemcu-32s\lib7fe\FS\FS.cpp.o
+							.pio\build\nodemcu-32s\lib7fe\FS\vfs_api.cpp.o
+						.pio\build\nodemcu-32s\lib7fe\libFS.a
+					-libb8d
+						-Hash
+							.pio\build\nodemcu-32s\libb8d\Hash\PBKDF2_HMACBuilder.cpp.o
+							.pio\build\nodemcu-32s\libb8d\Hash\SHA1Builder.cpp.o
+							.pio\build\nodemcu-32s\libb8d\Hash\SHA2Builder.cpp.o
+							.pio\build\nodemcu-32s\libb8d\Hash\SHA3Builder.cpp.o
+						.pio\build\nodemcu-32s\libb8d\libHash.a
+					-libdfc
+						-SPI
+							.pio\build\nodemcu-32s\libdfc\SPI\SPI.cpp.o
+						.pio\build\nodemcu-32s\libdfc\libSPI.a
+					-libe20
+						-LittleFS
+							.pio\build\nodemcu-32s\libe20\LittleFS\LittleFS.cpp.o
+						.pio\build\nodemcu-32s\libe20\libLittleFS.a
+					-libf45
+						-XPT2046_Touchscreen
+							.pio\build\nodemcu-32s\libf45\XPT2046_Touchscreen\XPT2046_Touchscreen.cpp.o
+						.pio\build\nodemcu-32s\libf45\libXPT2046_Touchscreen.a
+					-src
+						.pio\build\nodemcu-32s\src\main.cpp.o
+					.pio\build\nodemcu-32s\.sconsign311.dblite
+					.pio\build\nodemcu-32s\bootloader.bin
+					.pio\build\nodemcu-32s\firmware.bin
+					.pio\build\nodemcu-32s\firmware.elf
+					.pio\build\nodemcu-32s\firmware.map
+					.pio\build\nodemcu-32s\idedata.json
+					.pio\build\nodemcu-32s\libFrameworkArduino.a
+					.pio\build\nodemcu-32s\partitions.bin
+				.pio\build\project.checksum
+			-libdeps
+				-nodemcu-32s
+					.pio\libdeps\nodemcu-32s\integrity.dat
+					.pio\libdeps\nodemcu-32s\TFT_eSPI.pio-link
+					.pio\libdeps\nodemcu-32s\XPT2046_Touchscreen.pio-link
+		-.vscode
+			.vscode\c_cpp_properties.json
+			.vscode\extensions.json
+			.vscode\launch.json
+		-include
+			include\README
+		-lib
+			lib\README
+		+src
+			-data
+				src\data\HuaweiSans16.vlw
+			-res
+			src\error.txt
+			src\HuaweiSans16.h
+			src\inimem.h
+			src\main.cpp
+			src\spriteMain.h
+			src\TouchPress.h
+			src\WiFiOTA.h
+			src\YellowPrinter.ppr
+			src\yp_ESPNOW.h
+			src\yp_NVS.h
+			src\yp_SPIFFS.h
+			src\yp_Trass.h
+		-test
+			test\README
+		.gitignore
+		platformio.ini
+		YellowPrinter.md
+[Open project files]
+0=src\main.cpp
+1=src\yp_NVS.h
+2=src\spriteMain.h
+[Selected Project Files]
+Main=
+Selected=src\spriteMain.h
+[src\main.cpp]
+TopLine=48
+Caret=14,57
+[src\yp_NVS.h]
+TopLine=100
+Caret=1,100
+[src\spriteMain.h]
+TopLine=134
+Caret=1,134

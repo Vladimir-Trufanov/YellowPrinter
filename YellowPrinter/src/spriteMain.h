@@ -131,9 +131,6 @@ void taskMain (void *pvParameters)
   while (1) 
   {
     TickType_t start = xTaskGetTickCount();
-    // Если НЕ команда "Перейти в режим перепрошивки по OTA"
-    if (inumber!=fOTA)
-    {
       /*
       if (xSemaphoreTake(messMutex, (200 * portTICK_PERIOD_MS))) 
       { 
@@ -157,6 +154,11 @@ void taskMain (void *pvParameters)
         //Serial.println (xTaskGetTickCount());
       }
       */
+      
+      
+      
+      
+      
       if (xSemaphoreTake(messMutex, (200 * portTICK_PERIOD_MS))) 
       { 
         tft.setCursor(17,17); tft.print(ipStr); tft.print(": "); tft.print(messCalc); tft.print(Spase);
@@ -168,7 +170,6 @@ void taskMain (void *pvParameters)
         //Serial.print ("Task 2: Mutex не захвачен ");
         //Serial.println (xTaskGetTickCount());
       }  
-    }
     
     // Отмечаем завершение цикла задачи для сторожевого таймера
     flag[ftaskMain] = 1;

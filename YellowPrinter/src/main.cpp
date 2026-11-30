@@ -2,27 +2,18 @@
  *  
  *                           ПРИЁМНИК СООБЩЕНИЙ НА CYD - ДЕШЁВОМ ЖЕЛТОМ ДИСПЛЕЕ
  *        (железо и программа на CYD, которые принимают и показывают сообщения, 
- *                поступающие через ESP_NOW или по последовательному интерфейсу    
+ *                                                   поступающие через ESP_NOW)    
  * 
- * v2.0.2, 26.08.2026                                 Автор:      Труфанов В.Е.
+ * v3.0.1, 30.11.2026                                 Автор:      Труфанов В.Е.
  * Copyright © 2026 tve                               Дата создания: 13.07.2026
 **/
-
-// Определяем пин контрольного светодиода
-//#define LED_BUILTIN 16 // зеленый на CYD
-
-// Определяем глобальную переменную counter, которая будет действовать как общий ресурс. 
-// Две задачи - task1 и task2 могут обращаться к переменной counter. Однако, поскольку 
-// это общий ресурс, задачи выполняются параллельно, нужен мьютекс для предотвращения 
-// конфликтов
-int counter = 0;  
 
 #include <esp_now.h>
 #include <ESP.h>
 
 // Готовим к использованию сторожевой таймер
 #include <esp_task_wdt.h>
-int WDT_TIMEOUT = 5; // WDT Timeout in seconds
+int WDT_TIMEOUT = 8; // Интервал сторожевого таймера
 
 #include "inimem.h"
 #include "yp_Trass.h"
@@ -33,13 +24,12 @@ int WDT_TIMEOUT = 5; // WDT Timeout in seconds
 #include "spriteMain.h"
 #include "TouchPress.h"
 
-
-
 void vCheckFlagTask(void* pvParameters);
 void _loop();
 
 // ****************************************************************************
-// *                                 setup                                    *
+// *       Инициализировать переменные, подготовить NVS,ESP-NOW,WiFi,         *
+// *                             создать задачи                               *
 // ****************************************************************************
 void setup() 
 {
@@ -270,7 +260,7 @@ void vCheckFlagTask(void* pvParameters)
         flag[fLoop] = 0;
         flag[ftaskMain] = 0;
         //flag[ftaskTouchscreen] = 0;
-        WDT_TIMEOUT = 5;
+        WDT_TIMEOUT = 8;
       }
       else 
       {
