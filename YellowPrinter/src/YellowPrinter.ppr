@@ -1,0 +1,137 @@
+[Config]
+Compilator.SaveAll=0
+Compilator.Capture=0
+Compilator.CompileOnBackground=0
+Compilator.ProgSaveAll=0
+Compilator.ProgRunSelection=0
+Compilator.LogType=0
+Compilator.LogEncoding=0
+DefaultDir=C:\YellowPrinter\YellowPrinter
+DefaultCP=0
+LogtoEnd=1
+DontOpen=0
+AbsolutePath=0
+FileFormat=0
+ProjectFilesOnly=0
+HTServer=localhost
+Extensions=*.*
+[Project tree]
+YellowPrinter
+	+YellowPrinter
+		-.pio
+			-build
+				-nodemcu-32s
+					-lib240
+						-Network
+							..\.pio\build\nodemcu-32s\lib240\Network\NetworkClient.cpp.o
+							..\.pio\build\nodemcu-32s\lib240\Network\NetworkEvents.cpp.o
+							..\.pio\build\nodemcu-32s\lib240\Network\NetworkInterface.cpp.o
+							..\.pio\build\nodemcu-32s\lib240\Network\NetworkManager.cpp.o
+							..\.pio\build\nodemcu-32s\lib240\Network\NetworkServer.cpp.o
+							..\.pio\build\nodemcu-32s\lib240\Network\NetworkUdp.cpp.o
+						..\.pio\build\nodemcu-32s\lib240\libNetwork.a
+					-lib2a3
+						-TFT_eSPI
+							..\.pio\build\nodemcu-32s\lib2a3\TFT_eSPI\TFT_eSPI.cpp.o
+						..\.pio\build\nodemcu-32s\lib2a3\libTFT_eSPI.a
+					-lib4d3
+						-SPIFFS
+							..\.pio\build\nodemcu-32s\lib4d3\SPIFFS\SPIFFS.cpp.o
+						..\.pio\build\nodemcu-32s\lib4d3\libSPIFFS.a
+					-lib7fe
+						-FS
+							..\.pio\build\nodemcu-32s\lib7fe\FS\FS.cpp.o
+							..\.pio\build\nodemcu-32s\lib7fe\FS\vfs_api.cpp.o
+						..\.pio\build\nodemcu-32s\lib7fe\libFS.a
+					-libb8d
+						-Hash
+							..\.pio\build\nodemcu-32s\libb8d\Hash\PBKDF2_HMACBuilder.cpp.o
+							..\.pio\build\nodemcu-32s\libb8d\Hash\SHA1Builder.cpp.o
+							..\.pio\build\nodemcu-32s\libb8d\Hash\SHA2Builder.cpp.o
+					-libdfc
+						-SPI
+							..\.pio\build\nodemcu-32s\libdfc\SPI\SPI.cpp.o
+						..\.pio\build\nodemcu-32s\libdfc\libSPI.a
+					-libe20
+						-LittleFS
+							..\.pio\build\nodemcu-32s\libe20\LittleFS\LittleFS.cpp.o
+						..\.pio\build\nodemcu-32s\libe20\libLittleFS.a
+					-libf45
+						-XPT2046_Touchscreen
+							..\.pio\build\nodemcu-32s\libf45\XPT2046_Touchscreen\XPT2046_Touchscreen.cpp.o
+						..\.pio\build\nodemcu-32s\libf45\libXPT2046_Touchscreen.a
+					-src
+					..\.pio\build\nodemcu-32s\.sconsign311.dblite
+					..\.pio\build\nodemcu-32s\bootloader.bin
+					..\.pio\build\nodemcu-32s\partitions.bin
+				..\.pio\build\project.checksum
+			-libdeps
+				-nodemcu-32s
+					..\.pio\libdeps\nodemcu-32s\integrity.dat
+					..\.pio\libdeps\nodemcu-32s\TFT_eSPI.pio-link
+					..\.pio\libdeps\nodemcu-32s\XPT2046_Touchscreen.pio-link
+		-.vscode
+			..\.vscode\c_cpp_properties.json
+			..\.vscode\extensions.json
+			..\.vscode\launch.json
+		-include
+			..\include\README
+		-lib
+			..\lib\README
+		+src
+			-data
+				data\HuaweiSans16.vlw
+			-res
+			error.txt
+			HuaweiSans16.h
+			inimem.h
+			main.cpp
+			spriteMain.h
+			TouchPress.h
+			WiFiOTA.h
+			YellowPrinter.ppr
+			yp_ESPNOW.h
+			yp_NVS.h
+			yp_SPIFFS.h
+			yp_Trass.h
+		-test
+			..\test\README
+		..\.gitignore
+		..\platformio.ini
+		..\YellowPrinter.md
+[Open project files]
+0=inimem.h
+1=yp_Trass.h
+2=spriteMain.h
+3=WiFiOTA.h
+4=error.txt
+5=TouchPress.h
+6=yp_ESPNOW.h
+7=main.cpp
+[Selected Project Files]
+Main=
+Selected=main.cpp
+[inimem.h]
+TopLine=209
+Caret=1,243
+[yp_Trass.h]
+TopLine=47
+Caret=1,53
+[spriteMain.h]
+TopLine=136
+Caret=5,136
+[WiFiOTA.h]
+TopLine=28
+Caret=13,28
+[error.txt]
+TopLine=1
+Caret=13,4
+[TouchPress.h]
+TopLine=87
+Caret=1,116
+[yp_ESPNOW.h]
+TopLine=1
+Caret=1,1
+[main.cpp]
+TopLine=31
+Caret=41,36
