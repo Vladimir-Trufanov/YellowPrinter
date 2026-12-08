@@ -1,18 +1,15 @@
 /** YellowPrinter-Esp32-Arduino                               *** WiFiOTA.h ***
  * 
- * Выполнить запуск WiFi и обслужить работу OTA
+ * Выполнить запуск WiFi (без работы по OTA)
  * 
- * v2.0.1, 26.08.2026                                 Автор:      Труфанов В.Е.
+ * v2.0.2, 07.12.2026                                 Автор:      Труфанов В.Е.
  * Copyright © 2026 tve                               Дата создания: 12.08.2026
  * 
- * [Базовое OTA-обновление ESP32 «по воздуху» (OTA) в Arduino IDE]
- * (https://wiki.alashed.kz/esp32/esp32-ota-updates-arduino-ide/index.html)
-**/
+ **/
 
 #pragma once
 
 #include <WiFi.h>
-//#include <ArduinoOTA.h>
 
 #include "inimem.h"
 #include "yp_Trass.h"
@@ -20,13 +17,10 @@
 
 // "OPPO A9 2020"; "TP-Link_B394"; "tve-DESKTOP"; "linksystve"; "linksystve";
 // "b277a4ee84e8"; "18009217"    ; "Ue18-647"   ; "x93k6kq6wf"; "X93K6KQ6WF";
-const char* ssid     = "OPPO A9 2020";
-const char* password = "b277a4ee84e8";
-
-uint32_t last_ota_time = 0;
+const char* ssid     = "TP-Link_B394";
+const char* password = "18009217";
 
 void iniWiFi(); 
-void iniOTA(); 
 
 void iniWiFi() 
 {
@@ -37,180 +31,6 @@ void iniWiFi()
     Serial.print(".");
   }
 }
-
-/*
-
-void iniOTA() 
-{
-  // Port defaults to 3232
-  // ArduinoOTA.setPort(3232);
-
-  // Hostname defaults to esp3232-[MAC]
-  // ArduinoOTA.setHostname("myesp32");
-
-  // Password can be set with plain text (will be hashed internally)
-  // The authentication uses PBKDF2-HMAC-SHA256 with 10,000 iterations
-  // ArduinoOTA.setPassword("admin");
-
-  // Or set password with pre-hashed value (SHA256 hash of "admin")
-  // SHA256(admin) = 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
-  // ArduinoOTA.setPasswordHash("8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918");
-
-  ArduinoOTA
-    .onStart([]() 
-    {
-      String type;
-      if (ArduinoOTA.getCommand() == U_FLASH) 
-      {
-        type = "sketch";
-      } 
-      else 
-      {  
-        // U_SPIFFS
-        type = "filesystem";
-      }
-
-      // NOTE: if updating SPIFFS this would be the place to unmount SPIFFS using SPIFFS.end()
-      Serial.println("Start updating " + type);
-    })
-    .onEnd([]() 
-    {
-      Serial.println("\nEnd");
-    })
-    .onProgress([](unsigned int progress, unsigned int total) 
-    {
-      if (millis() - last_ota_time > 500) 
-      {
-        Serial.printf("Flash it: %u%%\n", (progress / (total / 100)));
-        last_ota_time = millis();
-      }
-    })
-    .onError([](ota_error_t error) 
-    {
-      Serial.printf("Error[%u]: ", error);
-      if (error == OTA_AUTH_ERROR) 
-      {
-        Serial.println("Auth Failed");
-      } 
-      else if (error == OTA_BEGIN_ERROR) 
-      {
-        Serial.println("Begin Failed");
-      } 
-      else if (error == OTA_CONNECT_ERROR) 
-      {
-        Serial.println("Connect Failed");
-      } 
-      else if (error == OTA_RECEIVE_ERROR) 
-      {
-        Serial.println("Receive Failed");
-      } 
-      else if (error == OTA_END_ERROR) 
-      {
-        Serial.println("End Failed");
-      }
-    });
-
-  ArduinoOTA.begin();
-
-  //Serial.print("IP address: ");
-  //Serial.println(WiFi.localIP());
-  //ipStr = WiFi.localIP().toString();
-}
-*/
-
-/*
-Пишем скетч с поддержкой BasicOTA
----------------------------------
-Понадобится библиотека ArduinoOTA. В коде нужно:
-Подключить нужные заголовочные файлы: <WiFi.h>, <ArduinoOTA.h>.
-Заполнить переменные ssid и password с данными вашей Wi-Fi-сети.
-В функции setup() подключить Wi-Fi и вызвать ArduinoOTA.begin(), чтобы активировать OTA.
-В loop() добавить ArduinoOTA.handle(), чтобы плата постоянно проверяла наличие обновлений.
-Можно добавить обработчики событий (onStart, onEnd, onProgress, onError), чтобы видеть прогресс и ошибки в Мониторе порта.
- 
-#include <WiFi.h>
-#include <ArduinoOTA.h>
-
-const char* ssid = "Ваша_SSID";
-const char* password = "Ваш_Пароль";
-
-void setup() 
-{
-  Serial.begin(115200);
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) 
-  {
-    delay(500);
-    Serial.println("Connecting to WiFi...");
-  }
-  Serial.println("Connected to WiFi");
-
-  ArduinoOTA.onStart(() 
-  {
-    String type = (ArduinoOTA.getCommand() == U_FLASH) ? "sketch" : "filesystem";
-    Serial.println("Начинается обновление: " + type);
-  }); 
-
-  ArduinoOTA.onEnd(() 
-  {
-    Serial.println("\пОбновление завершено");
-  }); 
-
-  ArduinoOTA.onProgress((unsigned int progress, unsigned int total) 
-  {
-    Serial.printf("Прогресс: %u%%\r", (progress * 100) / total);
-  }); 
-
-  ArduinoOTA.onError((ota_error_t error) 
-  {
-    Serial.printf("Ошибка [%u]: ", error);
-    if (error      == OTA_AUTH_ERROR)    Serial.println("Ошибка аутентификации");
-    else if (error == OTA_BEGIN_ERROR)   Serial.println("Ошибка начала");
-    else if (error == OTA_CONNECT_ERROR) Serial.println("Ошибка подключения");
-    else if (error == OTA_RECEIVE_ERROR) Serial.println("Ошибка приёма");
-    else if (error == OTA_END_ERROR)     Serial.println("Ошибка завершения");
-  }); 
-
-  ArduinoOTA.begin();
-  Serial.println("Ready");
-  Serial.print("IP-адрес: ");
-  Serial.println(WiFi.localIP());
-}
-
-void loop() 
-{
-  ArduinoOTA.handle();
-}
-
-Важное правило: каждое обновление, которое вы загружаете по воздуху, должно 
-содержать этот код с OTA-логикой. Если в новом скетче нет вызова ArduinoOTA.begin(), 
-устройство перестанет реагировать на OTA-запросы. Поэтому для первого запуска всегда 
-загружайте скетч с OTA-логикой по USB, а уже потом обновляйте «по воздуху». 
-
-Первая загрузка (по USB)
-------------------------
-Подключите ESP32 к компьютеру через USB-кабель, выберите в Arduino IDE правильную 
-плату и порт, загрузите скетч. После запуска в мониторе порта вы увидите IP-адрес устройства. 
-
-Настройка разделов памяти
--------------------------
-Для работы OTA в ESP32 нужно, чтобы в таблице разделов были два специальных раздела 
-(например, ota_0 и ota_1). В Arduino IDE это настраивается так: 
-Инструменты → Размер flash-памяти → Выбрать схему разделов.
-
-Ищите вариант, где есть поддержка OTA (например, Minimal SPIFFS или Default 4MB with spiffs). 
-Если выбрать схему без OTA, обновление не сработает. 
-
-Загрузка обновлений «по воздуху»
---------------------------------
-
-Теперь можно обновлять прошивку без провода:
-В Arduino IDE выберите в Инструменты → Порт сетевой порт с IP-адресом ESP32 
-(он появится после первой загрузки). 
-
-Внесите изменения в скетч (добавьте логику, исправьте ошибки). 
-*/
-
 
 /*
 Какой тип возвращает WiFi.localIP()
@@ -375,7 +195,6 @@ if (!checkIP())
   - Убедитесь, что адрес принадлежит локальной сети.
   - При ошибке — переподключитесь.
 */
-
 
 /*
 ----------- Почему функции esp_now_register_recv_cb(messagereceived) мешает ota
@@ -610,42 +429,36 @@ ESP‑NOW и OTA используют Wi‑Fi‑модуль ESP32 одновр�
 
 ESP‑NOW требует постоянного Wi‑Fi‑соединения в режиме станции (STA) для приёма сообщений;
 OTA‑обновление через Wi‑Fi (ArduinoOTA или ESP‑OTA) также требует стабильного Wi‑Fi‑подключения к роутеру.
-Параллельная работа может привести к:
 
-перегрузке Wi‑Fi‑стека;
-потере пакетов из‑за конкуренции за канал;
-нестабильности соединения, критичной для OTA.
-Приоритет прерываний
-Функция обратного вызова (messagereceived), зарегистрированная через esp_now_register_recv_cb, выполняется с высоким приоритетом при получении ESP‑NOW‑пакета. Это может:
+Параллельная работа может привести к перегрузке Wi‑Fi‑стека; потере пакетов из‑за 
+конкуренции за канал; нестабильности соединения, критичной для OTA.
 
-временно блокировать другие задачи (в т. ч. обработку OTA‑трафика);
-вызвать задержки в сетевом стеке, достаточные для таймаута OTA.
-Ограничения протокола ESP‑NOW
-работает только в режиме STA (не совместим с AP или AP+STA без тонкой настройки);
-использует собственный MAC‑уровень поверх Wi‑Fi, что добавляет накладных расходов;
-может конфликтовать с TCP/IP‑стеком, необходимым для OTA (обычно по протоколу HTTP или ArduinoOTA).
-Потребление памяти и процессорного времени
-обработчик ESP‑NOW занимает ОЗУ и Flash;
-частые вызовы messagereceived нагружают CPU;
-при OTA‑обновлении система уже испытывает нагрузку (приём и верификация прошивки), дополнительная нагрузка усугубляет ситуацию.
-Таймауты и перезагрузка
-OTA чувствителен к таймаутам:
+Функция обратного вызова (messagereceived), зарегистрированная через esp_now_register_recv_cb, 
+выполняется с высоким приоритетом при получении ESP‑NOW‑пакета. Это может временно 
+блокировать другие задачи (в т. ч. обработку OTA‑трафика); вызвать задержки в сетевом стеке,
+достаточные для таймаута OTA.
 
-если обработчик ESP‑NOW задерживает выполнение критически важных задач OTA дольше допустимого времени, процесс обновления прерывается;
-в худшем случае — перезагрузка модуля до завершения OTA.
-Практические решения
-Вариант 1. Временное отключение ESP‑NOW на время OTA
+Протокол ESP‑NOW работает только в режиме STA (не совместим с AP или AP+STA без тонкой 
+настройки); использует собственный MAC‑уровень поверх Wi‑Fi, что добавляет накладных 
+расходов; может конфликтовать с TCP/IP‑стеком, необходимым для OTA (обычно по протоколу 
+HTTP или ArduinoOTA).
 
-Перед запуском OTA:
+Потребление памяти и процессорного времени: обработчик ESP‑NOW занимает ОЗУ и Flash;
+частые вызовы messagereceived нагружают CPU; при OTA‑обновлении система уже испытывает 
+нагрузку (приём и верификация прошивки), дополнительная нагрузка усугубляет ситуацию.
 
-Отмените регистрацию callback‑функции:
-cpp
-esp_now_unregister_recv_cb();
-При необходимости деинициализируйте ESP‑NOW:
-cpp
-esp_now_deinit();
-Запустите OTA‑обновление.
-После завершения OTA (успешного или нет) повторно инициализируйте ESP‑NOW и зарегистрируйте callback.
+Таймауты и перезагрузка: OTA чувствителен к таймаутам: если обработчик ESP‑NOW задерживает 
+выполнение критически важных задач OTA дольше допустимого времени, процесс обновления 
+прерывается; в худшем случае — перезагрузка модуля до завершения OTA.
+
+Практические решения:
+
+Вариант 1. Временное отключение ESP‑NOW на время OTA. Перед запуском OTA: отмените 
+регистрацию callback‑функции: esp_now_unregister_recv_cb(). При необходимости 
+деинициализируйте ESP‑NOW: esp_now_deinit(). Запустите OTA‑обновление.
+После завершения OTA (успешного или нет) повторно инициализируйте ESP‑NOW и зарегистрируйте 
+callback.
+
 Вариант 2. Разделение режимов работы
 
 Реализуйте логику, которая переключает устройство между режимами:
@@ -701,31 +514,6 @@ void messagereceived(const uint8_t *mac_addr, const uint8_t *data, int data_len)
 Ограничения ESP‑NOW Использовать BLE/UART OTA
 Таймауты OTA  Контролировать нагрузку, разделять режимы работы
 Рекомендация: начните с Варианта 1 (временное отключение ESP‑NOW). Это самый простой и надёжный способ устранить конфликт. Если требуется непрерывный приём данных, комбинируйте его с Вариантом 4 (оптимизация callback).
-
-Хотите, я раскрою какой‑то из пунктов подробнее или помогу с реализацией конкретного решения?
-
- */
-
-/*
-
-[Беспроводное управление без роутера: Кроссплатформенный скетч ESP-NOW для ESP32 и ESP8266]
-(https://arduino-tex.ru/news/245/besprovodnoe-upravlenie-bez-routera.html)
-
-[ESP-NOW, WIFI и OTA одновременно на передатчике и приемнике]
-(https://translated.turbopages.org/proxy_u/en-ru.ru.775fcf0d-6a8864c1-51f20694-74722d776562/https/arduino.stackexchange.com/questions/77344/esp-now-and-wifi-and-ota-at-the-same-time-on-sender-and-receiver)
-
 */
-
-/*
-void launchOTA() 
-{
-  sayln("Отключаем ESPNOW и переходим в режим OTA");
-  deiESPNOW();
-  iniWiFi(); 
-  iniOTA(); 
-}
-  */
-
-
 
 // ************************************************************** WiFiOTA.h ***

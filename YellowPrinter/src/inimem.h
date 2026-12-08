@@ -3,7 +3,7 @@
  * YellowPrinter                       Объявить/проинициализировать переменные, 
  *                                                       общие для всех модулей
  * 
- * v2.0.1, 22.08.2026                                 Автор:      Труфанов В.Е.
+ * v2.0.3, 08.12.2026                                 Автор:      Труфанов В.Е.
  * Copyright © 2026 tve                               Дата создания: 12.04.2024
 **/
 
@@ -15,6 +15,8 @@ TFT_eSPI tft = TFT_eSPI();
 char* IntToChar(uint16_t numbIn); 
 void getheap(char* prefix);
 void MimicMCUhangEvent(String NameTask);
+
+#define A35 35    // Определяем pin на делителе напряжения
 
 // Устанавливаем режим работы CYD: modeCYD=true,   рабочий режим, по умолчанию устанавливается 
 // при перезапуске контроллера;    modeCYD=false,  режим перепрошивки по OTA, устанавливается 
@@ -28,8 +30,9 @@ volatile int inumber=-1;
 #define fLoop             1    // 1 => loop();
 #define ftaskMain         2    // 2 => taskMain()
 #define ftaskTouchscreen  3
-// биты флагов задач: 0  1  2  3
-int flag[] =        {-1, 0, 0, 0};   
+#define ftaskPower        4    // 4 => vPower()
+// биты флагов задач: 0  1  2  3  4
+int flag[] =        {-1, 0, 0, 0, 0};   
 
 #define fOTA            101    // "Перейти в режим перепрошивки по OTA"
 //#define fWORK           102    // "Вернутся в рабочий режим"

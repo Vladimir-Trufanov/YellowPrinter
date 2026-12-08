@@ -83,10 +83,6 @@ YellowPrinter
 						.pio\build\nodemcu-32s\FrameworkArduino\wiring_shift.c.o
 						.pio\build\nodemcu-32s\FrameworkArduino\WMath.cpp.o
 						.pio\build\nodemcu-32s\FrameworkArduino\WString.cpp.o
-					-lib075
-						-ArduinoOTA
-							.pio\build\nodemcu-32s\lib075\ArduinoOTA\ArduinoOTA.cpp.o
-						.pio\build\nodemcu-32s\lib075\libArduinoOTA.a
 					-lib240
 						-Network
 							.pio\build\nodemcu-32s\lib240\Network\NetworkClient.cpp.o
@@ -111,34 +107,15 @@ YellowPrinter
 							.pio\build\nodemcu-32s\lib326\WiFi\WiFiScan.cpp.o
 							.pio\build\nodemcu-32s\lib326\WiFi\WiFiSTA.cpp.o
 						.pio\build\nodemcu-32s\lib326\libWiFi.a
-					-lib356
-						-Update
-							.pio\build\nodemcu-32s\lib356\Update\HttpsOTAUpdate.cpp.o
-							.pio\build\nodemcu-32s\lib356\Update\Updater.cpp.o
-							.pio\build\nodemcu-32s\lib356\Update\Updater_Signing.cpp.o
-							.pio\build\nodemcu-32s\lib356\Update\UpdaterSHA256.cpp.o
-							.pio\build\nodemcu-32s\lib356\Update\UpdaterSHA512.cpp.o
-						.pio\build\nodemcu-32s\lib356\libUpdate.a
 					-lib4d3
 						-SPIFFS
 							.pio\build\nodemcu-32s\lib4d3\SPIFFS\SPIFFS.cpp.o
 						.pio\build\nodemcu-32s\lib4d3\libSPIFFS.a
-					-lib5d5
-						-ESPmDNS
-							.pio\build\nodemcu-32s\lib5d5\ESPmDNS\ESPmDNS.cpp.o
-						.pio\build\nodemcu-32s\lib5d5\libESPmDNS.a
 					-lib7fe
 						-FS
 							.pio\build\nodemcu-32s\lib7fe\FS\FS.cpp.o
 							.pio\build\nodemcu-32s\lib7fe\FS\vfs_api.cpp.o
 						.pio\build\nodemcu-32s\lib7fe\libFS.a
-					-libb8d
-						-Hash
-							.pio\build\nodemcu-32s\libb8d\Hash\PBKDF2_HMACBuilder.cpp.o
-							.pio\build\nodemcu-32s\libb8d\Hash\SHA1Builder.cpp.o
-							.pio\build\nodemcu-32s\libb8d\Hash\SHA2Builder.cpp.o
-							.pio\build\nodemcu-32s\libb8d\Hash\SHA3Builder.cpp.o
-						.pio\build\nodemcu-32s\libb8d\libHash.a
 					-libdfc
 						-SPI
 							.pio\build\nodemcu-32s\libdfc\SPI\SPI.cpp.o
@@ -171,7 +148,7 @@ YellowPrinter
 			.vscode\c_cpp_properties.json
 			.vscode\extensions.json
 			.vscode\launch.json
-		-include
+		+include
 			include\README
 		-lib
 			lib\README
@@ -189,26 +166,29 @@ YellowPrinter
 			src\YellowPrinter.ppr
 			src\yp_ESPNOW.h
 			src\yp_NVS.h
+			src\yp_Power.h
 			src\yp_SPIFFS.h
 			src\yp_Trass.h
 		-test
 			test\README
 		.gitignore
+		huge_app.csv
 		platformio.ini
 		YellowPrinter.md
+		YellowPrinter.ppr
 [Open project files]
-0=src\main.cpp
-1=src\yp_NVS.h
-2=src\spriteMain.h
+0=src\yp_Trass.h
+1=..\..\RF24toStudy\KvizzyVid17flat\src\main.cpp
+2=src\yp_Power.h
 [Selected Project Files]
 Main=
-Selected=src\spriteMain.h
-[src\main.cpp]
-TopLine=58
-Caret=9,58
-[src\yp_NVS.h]
-TopLine=156
-Caret=10,170
-[src\spriteMain.h]
-TopLine=138
-Caret=7,174
+Selected=src\yp_Power.h
+[src\yp_Trass.h]
+TopLine=15
+Caret=1,1
+[..\..\RF24toStudy\KvizzyVid17flat\src\main.cpp]
+TopLine=153
+Caret=1,57
+[src\yp_Power.h]
+TopLine=35
+Caret=1,1

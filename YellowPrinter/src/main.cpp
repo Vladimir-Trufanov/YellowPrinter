@@ -1,10 +1,10 @@
-/** Esp32-2432S028R CYD                               *** YellowPrinter.ino ***
+/** Esp32-2432S028R CYD                                   *** YellowPrinter ***
  *  
  *                           ПРИЁМНИК СООБЩЕНИЙ НА CYD - ДЕШЁВОМ ЖЕЛТОМ ДИСПЛЕЕ
  *        (железо и программа на CYD, которые принимают и показывают сообщения, 
  *                                                   поступающие через ESP_NOW)    
  * 
- * v3.0.2, 30.11.2026                                 Автор:      Труфанов В.Е.
+ * v3.0.5, 08.12.2026                                 Автор:      Труфанов В.Е.
  * Copyright © 2026 tve                               Дата создания: 13.07.2026
 **/
 
@@ -17,9 +17,9 @@ int WDT_TIMEOUT = 8; // Интервал сторожевого таймера
 
 #include "inimem.h"
 #include "yp_Trass.h"
-#include "WiFiOTA.h"
 #include "yp_NVS.h"
 #include "yp_ESPNOW.h"
+#include "yp_Power.h"
 
 #include "spriteMain.h"
 #include "TouchPress.h"
@@ -34,6 +34,10 @@ void _loop();
 void setup() 
 {
   Serial.begin(115200);
+  
+  // Назначаем контакт A22 на приём показаний напряжения питания
+  pinMode(A35, INPUT); 
+
   delay(3000);
   // learnRestart();
   WiFi.mode(WIFI_STA);
@@ -71,11 +75,20 @@ void setup()
     NULL,           // Task handle.
     1               // Core where the task should run
   );
+  xTaskCreatePinnedToCore(  // Определить напряжение питания и отправить на сайт 
+  vPower,                   // Task function
+  "vPower",                 // Task name
+  4096,                     // Stack size
+  NULL,                     // Parameters passed to the task function
+  5,                        // Priority
+  NULL,                     // Task handle
+  1
+  ); 
   xTaskCreatePinnedToCore
   (
     vCheckFlagTask, // Task function
     "CheckFlags",   // Task name
-    1024,           // Stack size
+    2048,           // Stack size
     NULL,           // Parameters passed to the task function
     9,              // Priority
     NULL,           // Task handle
@@ -128,19 +141,7 @@ void loop()
 {
   iLoop++;
   TickType_t start = xTaskGetTickCount();
-  /*
-  if (inumber==fOTA)
-  {
-    //ArduinoOTA.handle();
-    if ((millis()-otamess)>5000)
-    {
-      Serial.println("Ждём загрузку по OTA!");
-      otamess = millis();
-    }
-  }
-  else _loop(); 
-  */
-
+  
   _loop(); 
 
   // Завершаем работу основного цикла
@@ -276,4 +277,4 @@ void vCheckFlagTask(void* pvParameters)
   }
 }
 
-// ****************************************************** YellowPrinter.ino ***
+// ********************************************************** YellowPrinter ***

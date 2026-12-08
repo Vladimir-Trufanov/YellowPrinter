@@ -21,6 +21,68 @@ YellowPrinter
 		-.pio
 			-build
 				-nodemcu-32s
+					-FrameworkArduino
+						-libb64
+							..\.pio\build\nodemcu-32s\FrameworkArduino\libb64\cdecode.c.o
+							..\.pio\build\nodemcu-32s\FrameworkArduino\libb64\cencode.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\base64.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\cbuf.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\chip-debug-report.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\ColorFormat.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\Esp.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-adc.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-bt.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-cpu.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-dac.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-gpio.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-hosted.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-i2c.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-i2c-ng.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-i2c-slave.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-ldo.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-ledc.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-log-wrapper.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-matrix.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-misc.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-periman.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-psram.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-rgb-led.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-rmt.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-sigmadelta.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-spi.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-time.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-timer.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-tinyusb.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-touch.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-touch-ng.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\esp32-hal-uart.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\firmware_msc_fat.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\FirmwareMSC.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\freertos_stats.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\FunctionalInterrupt.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\HardwareSerial.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\HashBuilder.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\HEXBuilder.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\HWCDC.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\idf_openthread_mpool_wrapper.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\IPAddress.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\MacAddress.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\main.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\MD5Builder.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\Print.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\stdlib_noniso.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\Stream.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\StreamString.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\StringUtils.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\Tone.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\USB.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\USBCDC.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\USBHost.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\USBMSC.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\wiring_pulse.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\wiring_shift.c.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\WMath.cpp.o
+						..\.pio\build\nodemcu-32s\FrameworkArduino\WString.cpp.o
 					-lib240
 						-Network
 							..\.pio\build\nodemcu-32s\lib240\Network\NetworkClient.cpp.o
@@ -34,6 +96,17 @@ YellowPrinter
 						-TFT_eSPI
 							..\.pio\build\nodemcu-32s\lib2a3\TFT_eSPI\TFT_eSPI.cpp.o
 						..\.pio\build\nodemcu-32s\lib2a3\libTFT_eSPI.a
+					-lib326
+						-WiFi
+							..\.pio\build\nodemcu-32s\lib326\WiFi\AP.cpp.o
+							..\.pio\build\nodemcu-32s\lib326\WiFi\STA.cpp.o
+							..\.pio\build\nodemcu-32s\lib326\WiFi\WiFi.cpp.o
+							..\.pio\build\nodemcu-32s\lib326\WiFi\WiFiAP.cpp.o
+							..\.pio\build\nodemcu-32s\lib326\WiFi\WiFiGeneric.cpp.o
+							..\.pio\build\nodemcu-32s\lib326\WiFi\WiFiMulti.cpp.o
+							..\.pio\build\nodemcu-32s\lib326\WiFi\WiFiScan.cpp.o
+							..\.pio\build\nodemcu-32s\lib326\WiFi\WiFiSTA.cpp.o
+						..\.pio\build\nodemcu-32s\lib326\libWiFi.a
 					-lib4d3
 						-SPIFFS
 							..\.pio\build\nodemcu-32s\lib4d3\SPIFFS\SPIFFS.cpp.o
@@ -43,11 +116,6 @@ YellowPrinter
 							..\.pio\build\nodemcu-32s\lib7fe\FS\FS.cpp.o
 							..\.pio\build\nodemcu-32s\lib7fe\FS\vfs_api.cpp.o
 						..\.pio\build\nodemcu-32s\lib7fe\libFS.a
-					-libb8d
-						-Hash
-							..\.pio\build\nodemcu-32s\libb8d\Hash\PBKDF2_HMACBuilder.cpp.o
-							..\.pio\build\nodemcu-32s\libb8d\Hash\SHA1Builder.cpp.o
-							..\.pio\build\nodemcu-32s\libb8d\Hash\SHA2Builder.cpp.o
 					-libdfc
 						-SPI
 							..\.pio\build\nodemcu-32s\libdfc\SPI\SPI.cpp.o
@@ -61,8 +129,13 @@ YellowPrinter
 							..\.pio\build\nodemcu-32s\libf45\XPT2046_Touchscreen\XPT2046_Touchscreen.cpp.o
 						..\.pio\build\nodemcu-32s\libf45\libXPT2046_Touchscreen.a
 					-src
+						..\.pio\build\nodemcu-32s\src\main.cpp.o
 					..\.pio\build\nodemcu-32s\.sconsign311.dblite
 					..\.pio\build\nodemcu-32s\bootloader.bin
+					..\.pio\build\nodemcu-32s\firmware.bin
+					..\.pio\build\nodemcu-32s\firmware.elf
+					..\.pio\build\nodemcu-32s\firmware.map
+					..\.pio\build\nodemcu-32s\libFrameworkArduino.a
 					..\.pio\build\nodemcu-32s\partitions.bin
 				..\.pio\build\project.checksum
 			-libdeps
@@ -92,46 +165,29 @@ YellowPrinter
 			YellowPrinter.ppr
 			yp_ESPNOW.h
 			yp_NVS.h
+			yp_Power.h
 			yp_SPIFFS.h
 			yp_Trass.h
 		-test
 			..\test\README
 		..\.gitignore
+		..\huge_app.csv
 		..\platformio.ini
 		..\YellowPrinter.md
+		..\YellowPrinter.ppr
 [Open project files]
 0=inimem.h
-1=yp_Trass.h
-2=spriteMain.h
-3=WiFiOTA.h
-4=error.txt
-5=TouchPress.h
-6=yp_ESPNOW.h
-7=main.cpp
+1=main.cpp
+2=yp_Power.h
 [Selected Project Files]
 Main=
-Selected=main.cpp
+Selected=inimem.h
 [inimem.h]
-TopLine=209
+TopLine=1
 Caret=1,243
-[yp_Trass.h]
-TopLine=47
-Caret=1,53
-[spriteMain.h]
-TopLine=136
-Caret=5,136
-[WiFiOTA.h]
-TopLine=28
-Caret=13,28
-[error.txt]
-TopLine=1
-Caret=13,4
-[TouchPress.h]
-TopLine=87
-Caret=1,116
-[yp_ESPNOW.h]
-TopLine=1
-Caret=1,1
 [main.cpp]
 TopLine=31
 Caret=1,36
+[yp_Power.h]
+TopLine=5
+Caret=1,1
